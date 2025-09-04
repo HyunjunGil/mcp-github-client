@@ -1,0 +1,162 @@
+/* 전체 레이아웃 */
+html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sidebar {
+    border-right: 1px solid #dee2e6;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.chat-area {
+    height: 100vh;
+}
+
+.chat-messages {
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+/* 메시지 스타일 */
+.message {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.message.user {
+    background: #007bff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 0.25rem;
+}
+
+.message.assistant {
+    background: white;
+    border: 1px solid #dee2e6;
+    margin-right: auto;
+    border-bottom-left-radius: 0.25rem;
+}
+
+.message.error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    margin-right: auto;
+}
+
+.message.loading {
+    background: white;
+    border: 1px solid #dee2e6;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+}
+
+.message .timestamp {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 0.25rem;
+}
+
+/* 상태 표시 */
+.status-healthy {
+    color: #198754;
+}
+
+.status-unhealthy {
+    color: #dc3545;
+}
+
+.status-unknown {
+    color: #6c757d;
+}
+
+/* 도구 목록 */
+.tool-item {
+    font-size: 0.85rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.tool-item:last-child {
+    border-bottom: none;
+}
+
+.tool-name {
+    font-weight: 500;
+    color: #495057;
+}
+
+.tool-description {
+    color: #6c757d;
+    font-size: 0.8rem;
+    margin-top: 0.125rem;
+}
+
+/* 입력 영역 */
+#message-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+#send-button:disabled {
+    opacity: 0.6;
+}
+
+/* 빠른 예시 버튼 */
+.quick-example {
+    font-size: 0.8rem;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 웰컴 메시지 */
+.welcome-message {
+    color: #6c757d;
+}
+
+/* 스크롤바 스타일 (Webkit) */
+.chat-messages::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .sidebar {
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .chat-area {
+        height: calc(100vh - 300px);
+    }
+    
+    .message {
+        max-width: 95%;
+    }
+}
